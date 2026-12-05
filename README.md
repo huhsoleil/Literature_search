@@ -55,7 +55,7 @@ papers/ 폴더의 논문을 paper-reading skill로 읽고 근거표와 타당성
 skills/
 ├─ literature-search/
 │  ├─ SKILL.md
-│  ├─ scripts/        search_pubmed.py, search_crossref.py, search_openalex.py, merge_results.py
+│  ├─ scripts/        search_pubmed.py, search_crossref.py, search_openalex.py, merge_results.py, enrich_oa.py
 │  └─ references/     search-strategy.md, databases.md, report-template.md, example-scrub-typhus.md
 └─ paper-reading/
    ├─ SKILL.md

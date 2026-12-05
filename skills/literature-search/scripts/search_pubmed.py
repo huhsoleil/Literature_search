@@ -19,7 +19,7 @@ import urllib.request
 
 BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 TOOL = "literature-search-skill"
-FIELDS = ["pmid", "doi", "title", "first_author", "journal", "year", "pub_types"]
+FIELDS = ["pmid", "pmcid", "doi", "title", "first_author", "journal", "year", "pub_types"]
 
 
 def fetch_json(endpoint: str, params: dict, retries: int = 3) -> dict:
@@ -51,14 +51,16 @@ def parse_esummary(payload: dict) -> list[dict]:
     rows = []
     for uid in result.get("uids", []):
         rec = result.get(uid, {})
-        doi = ""
+        doi, pmcid = "", ""
         for aid in rec.get("articleids", []):
-            if aid.get("idtype") == "doi":
+            if aid.get("idtype") == "doi" and not doi:
                 doi = aid.get("value", "")
-                break
+            elif aid.get("idtype") == "pmc" and not pmcid:
+                pmcid = aid.get("value", "")
         authors = rec.get("authors", [])
         rows.append({
             "pmid": uid,
+            "pmcid": pmcid,
             "doi": doi.lower(),
             "title": rec.get("title", "").strip(),
             "first_author": authors[0].get("name", "") if authors else "",

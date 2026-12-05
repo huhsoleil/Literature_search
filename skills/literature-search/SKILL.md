@@ -53,13 +53,21 @@ python <skill-dir>/scripts/merge_results.py --dir results/<slug> --plot
 
 This writes `merged.csv` (one row per unique work, with the databases that found it), `merge_summary.md` (counts, overlap, top-cited works, open-access list), and `by_year.png` when matplotlib is available.
 
+Then fill in open-access status for every work. The searches only return OA status for works that OpenAlex itself ranked, so most PubMed- and Crossref-only works start blank:
+
+```bash
+python <skill-dir>/scripts/enrich_oa.py --dir results/<slug>
+```
+
+It marks works with a PubMed Central ID as free full text, looks the rest up in OpenAlex by DOI or PMID, updates `merged.csv`, and rebuilds `merge_summary.md`. Report how many works remain with unknown status.
+
 ### Step 5. Report
 
 Write `docs/<slug>_summary.md` using `references/report-template.md`. Copy numbers, titles, DOIs, and PMIDs exactly from the CSV and meta files. Add a short narrative: what the evidence base looks like (volume, trend, study types visible from titles and publication types), not conclusions about effectiveness.
 
 ### Step 6. Hand off to reading
 
-List the open-access works with their OA URLs as candidates for full-text reading. If the `paper-reading` skill is available, suggest it for appraising selected papers; otherwise suggest uploading the PDFs to NotebookLM.
+List every open-access work in `merged.csv` that matches the PICO (check titles and `pub_types`), with its OA URL, as candidates for full-text reading. Give the total number of relevant OA works; if you show only a subset, say how many there are and what criterion you used (for example "randomized trials and systematic reviews comparing I and C"). If the `paper-reading` skill is available, suggest it for appraising selected papers; otherwise suggest uploading the PDFs to NotebookLM.
 
 ## Rules
 
