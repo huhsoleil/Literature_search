@@ -49,3 +49,20 @@ Apply the same workflow to a new question without rewriting the prompt:
 2. Does the PubMed count in the browser match the script output?
 3. Open three DOI links: does the title match?
 4. Why do the three databases return different numbers?
+
+## Reference results (live API check, 5 December 2026)
+
+Numbers will grow over time; use them only to judge whether a run looks plausible.
+
+| Database | Setting | Total hits |
+| --- | --- | --- |
+| PubMed | query above, no filters | 534 |
+| Crossref | `scrub typhus azithromycin doxycycline`, journal articles | 21,806 (relevance-ranked; most are loose matches) |
+| OpenAlex | same keywords, title and abstract | 239 |
+
+Top 200 PubMed + top 100 Crossref + top 100 OpenAlex records gave 310 unique DOIs; 11 DOIs were found in all three. Of the 200 PubMed records, 13 had no DOI and are matched by title. Randomized trials retrieved by PubMed included:
+
+- Varghese GM, et al. Intravenous doxycycline, azithromycin, or both for severe scrub typhus. N Engl J Med. 2023. doi:10.1056/NEJMoa2208449
+- Phimda K, et al. Doxycycline versus azithromycin for treatment of leptospirosis and scrub typhus. Antimicrob Agents Chemother. 2007. doi:10.1128/AAC.00508-07
+- Kabir KI, et al. Oral azithromycin versus doxycycline in the treatment of children with uncomplicated scrub typhus: a randomized controlled trial. Pediatr Infect Dis J. 2022. doi:10.1097/INF.0000000000003372
+- Sharma A, et al. Open-labeled randomized controlled trial on efficacy of azithromycin versus doxycycline in pediatric scrub typhus. Pediatr Infect Dis J. 2023. doi:10.1097/INF.0000000000004104

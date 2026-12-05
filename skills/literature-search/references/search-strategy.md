@@ -57,7 +57,9 @@ Always combine `[MeSH]` and `[tiab]`: recent articles are not yet MeSH-indexed.
 
 These databases do not support MeSH or field tags. Use 3 to 6 English keywords in order of importance (for example `scrub typhus azithromycin doxycycline`). Results are ranked by relevance, so the total hit count includes loosely related works; judge relevance from the top-ranked records only.
 
-OpenAlex accepts filters with `--filter`, for example `publication_year:>2014`, `type:article`, `is_oa:true`, separated by commas.
+- `search_crossref.py` keeps journal articles only by default (`--type journal-article`); without it, datasets, grants, and reference entries are mixed in. Use `--type ""` for all types.
+- `search_openalex.py` searches titles and abstracts by default. OpenAlex's plain `search=` also matches full text and inflated a test query from 239 to 1,279 hits (December 2026); add `--fulltext` only when that is wanted.
+- OpenAlex accepts extra filters with `--filter`, for example `publication_year:>2014`, `type:article`, `is_oa:true`, separated by commas.
 
 ## 7. Checking the strategy
 

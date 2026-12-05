@@ -73,21 +73,25 @@ def main() -> int:
     ap.add_argument("--query", required=True, help="keywords for query.bibliographic")
     ap.add_argument("--email", required=True, help="mailto for Crossref polite pool")
     ap.add_argument("--rows", type=int, default=100, help="records to keep (max 1000)")
+    ap.add_argument("--type", default="journal-article",
+                    help='Crossref work type filter (default journal-article; "" for all types)')
     ap.add_argument("--out", required=True, help="output CSV path")
     args = ap.parse_args()
 
-    total, rows = parse_works(fetch_json({
-        "query.bibliographic": args.query, "rows": min(args.rows, 1000),
-        "mailto": args.email,
-        "select": "DOI,title,author,container-title,published,published-print,"
-                  "published-online,issued,type,is-referenced-by-count"}, args.email))
+    params = {"query.bibliographic": args.query, "rows": min(args.rows, 1000),
+              "mailto": args.email,
+              "select": "DOI,title,author,container-title,published,published-print,"
+                        "published-online,issued,type,is-referenced-by-count"}
+    if args.type:
+        params["filter"] = f"type:{args.type}"
+    total, rows = parse_works(fetch_json(params, args.email))
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", newline="", encoding="utf-8-sig") as fh:
         writer = csv.DictWriter(fh, fieldnames=FIELDS)
         writer.writeheader()
         writer.writerows(rows)
-    meta = {"database": "Crossref", "query": args.query,
+    meta = {"database": "Crossref", "query": args.query, "type_filter": args.type,
             "search_date": dt.date.today().isoformat(),
             "total_hits": total, "retrieved": len(rows),
             "note": "Crossref ranks by relevance; total_hits counts loose keyword matches."}

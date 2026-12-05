@@ -85,6 +85,8 @@ def main() -> int:
     ap.add_argument("--query", required=True, help="keywords for search=")
     ap.add_argument("--per-page", type=int, default=100, help="records to keep (max 100)")
     ap.add_argument("--filter", default="", help="optional OpenAlex filter, e.g. publication_year:>2015")
+    ap.add_argument("--fulltext", action="store_true",
+                    help="search title, abstract and full text (default: title and abstract only)")
     ap.add_argument("--out", required=True, help="output CSV path")
     args = ap.parse_args()
 
@@ -93,11 +95,18 @@ def main() -> int:
         print("OPENALEX_API_KEY not found. Get a free key at https://openalex.org/settings/api "
               "and put OPENALEX_API_KEY=<key> in .env", file=sys.stderr)
         return 2
-    params = {"search": args.query, "per_page": min(args.per_page, 100), "api_key": key,
+    params = {"per_page": min(args.per_page, 100), "api_key": key,
               "select": "id,doi,ids,display_name,publication_year,type,"
                         "primary_location,cited_by_count,open_access"}
-    if args.filter:
-        params["filter"] = args.filter
+    filters = [args.filter] if args.filter else []
+    if args.fulltext:
+        params["search"] = args.query
+    else:
+        # The plain search= parameter also matches full text and inflates hits.
+        filters.insert(0, "title_and_abstract.search:" + args.query.replace(",", " "))
+        params["sort"] = "relevance_score:desc"
+    if filters:
+        params["filter"] = ",".join(filters)
     total, rows = parse_works(fetch_json(params))
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
@@ -106,6 +115,7 @@ def main() -> int:
         writer.writeheader()
         writer.writerows(rows)
     meta = {"database": "OpenAlex", "query": args.query, "filter": args.filter,
+            "scope": "title, abstract, full text" if args.fulltext else "title and abstract",
             "search_date": dt.date.today().isoformat(),
             "total_hits": total, "retrieved": len(rows)}
     with open(os.path.splitext(args.out)[0] + "_meta.json", "w", encoding="utf-8") as fh:
