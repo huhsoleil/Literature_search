@@ -20,7 +20,7 @@ import re
 import sys
 
 SOURCES = [("PubMed", "pubmed.csv"), ("Crossref", "crossref.csv"), ("OpenAlex", "openalex.csv")]
-FIELDS = ["doi", "pmid", "title", "first_author", "journal", "year", "type",
+FIELDS = ["doi", "pmid", "title", "first_author", "journal", "year", "type", "pub_types",
           "cited_by_crossref", "cited_by_openalex", "is_oa", "oa_url", "found_in"]
 
 
