@@ -7,6 +7,7 @@ Write in the user's language. Keep quotes short and give page numbers.
 
 - Citation: Authors. Title. Journal. Year;Vol:Pages. DOI
 - Read by / date: ...
+- Access: open access (URL) | PubMed Central (PMCID) | not open access
 - Source used: full text (PDF) | abstract only
 
 ## 1. One-sentence question
@@ -48,5 +49,5 @@ Educational interpretation; no individual treatment advice.
 
 ## Evidence table for several papers
 
-| First author, year | Country | Design | N | Intervention vs comparison | Primary outcome | Result (95% CI) | Main limitation |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| First author, year | Country | Design | N | Intervention vs comparison | Primary outcome | Result (95% CI) | Main limitation | Access |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |

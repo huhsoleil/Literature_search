@@ -33,7 +33,7 @@ python .agents/skills/literature-search/scripts/search_pubmed.py --query '<PubMe
 python .agents/skills/literature-search/scripts/search_crossref.py --query "scrub typhus azithromycin doxycycline" --email you@example.com --out results/scrub-typhus/crossref.csv
 python .agents/skills/literature-search/scripts/search_openalex.py --query "scrub typhus azithromycin doxycycline" --out results/scrub-typhus/openalex.csv
 python .agents/skills/literature-search/scripts/merge_results.py --dir results/scrub-typhus --plot
-python .agents/skills/literature-search/scripts/enrich_oa.py --dir results/scrub-typhus
+python .agents/skills/literature-search/scripts/enrich_oa.py --dir results/scrub-typhus --email you@example.com
 ```
 
 On Windows PowerShell, wrap the PubMed query in single quotes so the inner double quotes are kept.

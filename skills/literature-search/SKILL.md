@@ -56,10 +56,10 @@ This writes `merged.csv` (one row per unique work, with the databases that found
 Then fill in open-access status for every work. The searches only return OA status for works that OpenAlex itself ranked, so most PubMed- and Crossref-only works start blank:
 
 ```bash
-python <skill-dir>/scripts/enrich_oa.py --dir results/<slug>
+python <skill-dir>/scripts/enrich_oa.py --dir results/<slug> --email <e-mail>
 ```
 
-It marks works with a PubMed Central ID as free full text, looks the rest up in OpenAlex by DOI or PMID, updates `merged.csv`, and rebuilds `merge_summary.md`. Report how many works remain with unknown status.
+It finds PubMed Central copies with the NCBI PMC ID Converter (pass `--email`), marks them as free full text, looks the rest up in OpenAlex by DOI or PMID, updates `merged.csv`, and rebuilds `merge_summary.md`. Report how many works remain with unknown status.
 
 ### Step 5. Report
 

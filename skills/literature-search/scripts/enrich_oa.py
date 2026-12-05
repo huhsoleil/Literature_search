@@ -23,6 +23,27 @@ import merge_results as mr  # noqa: E402
 from search_openalex import fetch_json, load_key  # noqa: E402
 
 BATCH = 50
+IDCONV = "https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/"
+
+
+def pmc_by_doi(dois: list[str], email: str) -> dict[str, str]:
+    """Return {doi: pmcid} from the NCBI PMC ID Converter (DOIs only, 200 per call)."""
+    import json
+    import urllib.parse
+    import urllib.request
+    found: dict[str, str] = {}
+    for chunk in _chunks(dois, 200):
+        url = IDCONV + "?" + urllib.parse.urlencode({
+            "ids": ",".join(chunk), "idtype": "doi", "format": "json",
+            "tool": "literature-search-skill", "email": email})
+        req = urllib.request.Request(url, headers={"User-Agent": "literature-search-skill/1.0"})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        for rec in data.get("records", []):
+            if rec.get("pmcid"):
+                found[mr.norm_doi(str(rec.get("requested-id", "")))] = rec["pmcid"]
+        time.sleep(0.4)
+    return found
 
 
 def _chunks(items: list[str], size: int):
@@ -62,6 +83,8 @@ def apply(rec: dict, w: dict) -> None:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--dir", required=True, help="folder holding merged.csv")
+    ap.add_argument("--email", default="anonymous@example.com",
+                    help="contact e-mail for the NCBI PMC ID Converter")
     args = ap.parse_args()
 
     path = os.path.join(args.dir, "merged.csv")
@@ -71,7 +94,16 @@ def main() -> int:
         for f in mr.FIELDS:
             rec.setdefault(f, "")
 
-    # 1. PubMed Central copies are free full text.
+    # 1. PubMed Central copies are free full text. Find PMCIDs for DOIs first.
+    need = sorted({mr.norm_doi(r["doi"]) for r in records if r["doi"] and not r.get("pmcid")})
+    try:
+        pmc = pmc_by_doi(need, args.email) if need else {}
+    except Exception as exc:  # keep going with OpenAlex if NCBI is unreachable
+        print(f"PMC ID Converter failed ({exc}); continuing with OpenAlex only.", file=sys.stderr)
+        pmc = {}
+    for rec in records:
+        if not rec.get("pmcid") and mr.norm_doi(rec["doi"]) in pmc:
+            rec["pmcid"] = pmc[mr.norm_doi(rec["doi"])]
     n_pmc = 0
     for rec in records:
         if rec.get("pmcid") and str(rec["is_oa"]).lower() != "true":

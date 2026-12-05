@@ -12,6 +12,12 @@ uv run .agents/skills/paper-reading/scripts/extract_pdf_text.py papers/*.pdf
 
 On Windows PowerShell, list the files one by one if `papers/*.pdf` is not expanded.
 
+Check access first (Varghese 2023 and Phimda 2007 have PubMed Central copies; Watt 2000 does not):
+
+```bash
+python .agents/skills/paper-reading/scripts/check_oa.py 10.1056/NEJMoa2208449 17638700 10.1016/S0140-6736(00)02728-8 --email you@example.com
+```
+
 ## Prompts students use in Antigravity
 
 ```

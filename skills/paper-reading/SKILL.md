@@ -15,7 +15,22 @@ Helps a reader, often a medical student, understand and appraise papers without 
 
 - PDF files in the project (for example `papers/*.pdf`)
 - Plain text or pasted abstracts
-- DOIs or PMIDs: fetch the abstract or the open-access full text first (the `literature-search` skill's CSV lists OA links). If only the abstract is available, say so and limit the appraisal to it.
+- DOIs or PMIDs: check open access first (see "Open-access check" below), then fetch the open-access full text or, failing that, the abstract. If only the abstract is available, say so and limit the appraisal to it.
+
+### Open-access check
+
+Before asking for or downloading a full text, determine whether it is legally free to read:
+
+1. If the `literature-search` skill was run, read `is_oa`, `oa_url`, and `pmcid` from `results/<slug>/merged.csv` (run its `enrich_oa.py` first if `is_oa` is blank).
+2. Otherwise run:
+
+```bash
+python <skill-dir>/scripts/check_oa.py <DOI or PMID> [<DOI or PMID> ...]
+```
+
+It reports PubMed Central availability and OpenAlex open-access status and URL for each identifier (OpenAlex needs `OPENALEX_API_KEY` in `.env`).
+
+3. Report for each paper: open access (with the URL) or not open access. For papers that are not open access, use the abstract, or ask the user to supply the PDF through their library. Never use or suggest unauthorized copies (for example shadow libraries).
 
 To read a PDF, extract its text with page markers:
 
@@ -62,6 +77,7 @@ Write `docs/reading_<slug>.md` from `references/reading-report-template.md`. For
 - Keep the appraisal educational. Do not give treatment recommendations for an individual patient.
 - Do not upload papers containing identifiable patient data to external services.
 - Respect copyright: summarize and quote briefly; do not reproduce full sections.
+- State the access status (open access, PubMed Central, abstract only) of every paper in the report.
 
 ## References
 

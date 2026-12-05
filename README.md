@@ -11,6 +11,13 @@ AI를 활용해 문헌을 검색하고 논문을 읽는 방법을 익히기 위�
 | [`literature-search`](skills/literature-search/SKILL.md) | 임상 질문을 PICO로 정리하고 PubMed·Crossref·OpenAlex API로 검색한 뒤 DOI 기준으로 통합해 보고서를 만듭니다. |
 | [`paper-reading`](skills/paper-reading/SKILL.md) | 논문(PDF·텍스트·DOI)의 연구 설계와 보고지침을 확인하고, 요약표·비판적 평가 질문·근거표·읽기 보고서를 만듭니다. NotebookLM 프롬프트를 포함합니다. |
 
+## Open-access check
+
+Both skills check whether each paper can be read legally for free before any full text is used.
+
+- `literature-search`: after merging, `enrich_oa.py` fills `is_oa`, `oa_url`, and `pmcid` for every work, using the NCBI PMC ID Converter and OpenAlex lookups by DOI or PMID. The report lists all relevant open-access works.
+- `paper-reading`: `check_oa.py <DOI|PMID|PMCID ...>` reports PubMed Central availability and open-access status for each paper. Papers that are not open access are read from the abstract or a library copy supplied by the user.
+
 ## Install
 
 Requires Node.js 22.20 or later for the installer (`npx`).
@@ -59,7 +66,7 @@ skills/
 │  └─ references/     search-strategy.md, databases.md, report-template.md, example-scrub-typhus.md
 └─ paper-reading/
    ├─ SKILL.md
-   ├─ scripts/        extract_pdf_text.py
+   ├─ scripts/        check_oa.py, extract_pdf_text.py
    └─ references/     appraisal-by-design.md, reporting-guidelines.md, reading-report-template.md,
                       notebooklm-prompts.md, example-scrub-typhus.md
 ```
