@@ -23,7 +23,7 @@ import urllib.request
 
 IDCONV = "https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/"
 OPENALEX = "https://api.openalex.org/works"
-UA = {"User-Agent": "paper-reading-skill/1.0"}
+UA = {"User-Agent": "med-paper-reading-skill/1.0"}
 FIELDS = ["input", "doi", "pmid", "pmcid", "is_oa", "oa_status", "oa_url", "access"]
 
 
@@ -69,7 +69,7 @@ def idconv(kind: str, ids: list[str], email: str) -> dict[str, dict]:
     out: dict[str, dict] = {}
     for i in range(0, len(ids), 200):
         data = get_json(IDCONV, {"ids": ",".join(ids[i:i + 200]), "idtype": kind,
-                                 "format": "json", "tool": "paper-reading-skill",
+                                 "format": "json", "tool": "med-paper-reading-skill",
                                  "email": email})
         for rec in data.get("records", []):
             out[str(rec.get("requested-id", "")).lower()] = rec

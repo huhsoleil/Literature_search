@@ -35,8 +35,8 @@ def pmc_by_doi(dois: list[str], email: str) -> dict[str, str]:
     for chunk in _chunks(dois, 200):
         url = IDCONV + "?" + urllib.parse.urlencode({
             "ids": ",".join(chunk), "idtype": "doi", "format": "json",
-            "tool": "literature-search-skill", "email": email})
-        req = urllib.request.Request(url, headers={"User-Agent": "literature-search-skill/1.0"})
+            "tool": "med-literature-search-skill", "email": email})
+        req = urllib.request.Request(url, headers={"User-Agent": "med-literature-search-skill/1.0"})
         with urllib.request.urlopen(req, timeout=60) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         for rec in data.get("records", []):

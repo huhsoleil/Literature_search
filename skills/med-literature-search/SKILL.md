@@ -1,5 +1,5 @@
 ---
-name: literature-search
+name: med-literature-search
 description: Turns a clinical or research question into PICO, builds search strategies, and searches PubMed, Crossref, and OpenAlex through their public APIs, then merges and de-duplicates the results by DOI and writes a cited summary report. Use when the user asks to find papers, run a literature search, list studies on a topic, check publication trends, or collect open-access articles for reading. 임상 질문으로 PubMed·Crossref·OpenAlex 문헌을 검색하고 통합 보고서를 만든다.
 license: CC0-1.0
 metadata:
@@ -18,7 +18,7 @@ Searches three bibliographic databases with bundled Python scripts and produces 
 - OpenAlex requires a free API key (since February 2026). Read it from the environment variable `OPENALEX_API_KEY` or a `.env` file in the project root. Never print, log, or write the key anywhere else.
 - PubMed and Crossref need no key. Pass the user's e-mail with `--email`; ask for it once if unknown.
 
-In the commands below, `<skill-dir>` is the folder that contains this SKILL.md (for example `.agents/skills/literature-search`).
+In the commands below, `<skill-dir>` is the folder that contains this SKILL.md (for example `.agents/skills/med-literature-search`).
 
 ## Workflow
 
@@ -67,7 +67,7 @@ Write `docs/<slug>_summary.md` using `references/report-template.md`. Copy numbe
 
 ### Step 6. Hand off to reading
 
-List every open-access work in `merged.csv` that matches the PICO (check titles and `pub_types`), with its OA URL, as candidates for full-text reading. Give the total number of relevant OA works; if you show only a subset, say how many there are and what criterion you used (for example "randomized trials and systematic reviews comparing I and C"). If the `paper-reading` skill is available, suggest it for appraising selected papers; otherwise suggest uploading the PDFs to NotebookLM.
+List every open-access work in `merged.csv` that matches the PICO (check titles and `pub_types`), with its OA URL, as candidates for full-text reading. Give the total number of relevant OA works; if you show only a subset, say how many there are and what criterion you used (for example "randomized trials and systematic reviews comparing I and C"). If the `med-paper-reading` skill is available, suggest it for appraising selected papers; otherwise suggest uploading the PDFs to NotebookLM.
 
 ## Rules
 

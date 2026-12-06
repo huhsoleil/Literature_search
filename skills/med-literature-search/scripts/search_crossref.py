@@ -24,7 +24,7 @@ FIELDS = ["doi", "title", "first_author", "journal", "year", "type", "cited_by"]
 
 def fetch_json(params: dict, email: str, retries: int = 3) -> dict:
     url = BASE + "?" + urllib.parse.urlencode(params)
-    ua = f"literature-search-skill/1.0 (mailto:{email})"
+    ua = f"med-literature-search-skill/1.0 (mailto:{email})"
     for attempt in range(retries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": ua})

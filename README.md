@@ -12,15 +12,15 @@ AI를 활용해 문헌을 검색하고 논문을 읽는 방법을 익히기 위�
 
 | Skill | What it does |
 | --- | --- |
-| [`literature-search`](skills/literature-search/SKILL.md) | 임상 질문을 PICO로 정리하고 PubMed·Crossref·OpenAlex API로 검색한 뒤 DOI 기준으로 통합해 보고서를 만듭니다. |
-| [`paper-reading`](skills/paper-reading/SKILL.md) | 논문(PDF·텍스트·DOI·PMID)의 연구 설계와 보고지침을 확인하고, 요약표·비판적 평가 질문·근거표·읽기 보고서를 만듭니다. NotebookLM 프롬프트를 포함합니다. |
+| [`med-literature-search`](skills/med-literature-search/SKILL.md) | 임상 질문을 PICO로 정리하고 PubMed·Crossref·OpenAlex API로 검색한 뒤 DOI 기준으로 통합해 보고서를 만듭니다. |
+| [`med-paper-reading`](skills/med-paper-reading/SKILL.md) | 논문(PDF·텍스트·DOI·PMID)의 연구 설계와 보고지침을 확인하고, 요약표·비판적 평가 질문·근거표·읽기 보고서를 만듭니다. NotebookLM 프롬프트를 포함합니다. |
 
 ## Open-access check
 
 Both skills check whether each paper can be read legally for free before any full text is used.
 
-- `literature-search`: after merging, `enrich_oa.py` fills `is_oa`, `oa_url`, and `pmcid` for every work, using the NCBI PMC ID Converter and OpenAlex lookups by DOI or PMID. The report lists all relevant open-access works.
-- `paper-reading`: `check_oa.py <DOI|PMID|PMCID ...>` reports PubMed Central availability and open-access status for each paper. Papers that are not open access are read from the abstract or a library copy supplied by the user.
+- `med-literature-search`: after merging, `enrich_oa.py` fills `is_oa`, `oa_url`, and `pmcid` for every work, using the NCBI PMC ID Converter and OpenAlex lookups by DOI or PMID. The report lists all relevant open-access works.
+- `med-paper-reading`: `check_oa.py <DOI|PMID|PMCID ...>` reports PubMed Central availability and open-access status for each paper. Papers that are not open access are read from the abstract or a library copy supplied by the user.
 
 ## Install
 
@@ -32,16 +32,16 @@ Requires Node.js 22.20 or later for the installer (`npx`). Copy only the command
 npx skills add huhsoleil/Medical_literature_search_reading -a antigravity
 ```
 
-**`literature-search` only**
+**`med-literature-search` only**
 
 ```bash
-npx skills add huhsoleil/Medical_literature_search_reading --skill literature-search -a antigravity
+npx skills add huhsoleil/Medical_literature_search_reading --skill med-literature-search -a antigravity
 ```
 
-**`paper-reading` only**
+**`med-paper-reading` only**
 
 ```bash
-npx skills add huhsoleil/Medical_literature_search_reading --skill paper-reading -a antigravity
+npx skills add huhsoleil/Medical_literature_search_reading --skill med-paper-reading -a antigravity
 ```
 
 **All projects (global install)**
@@ -71,18 +71,18 @@ For another agent, replace `antigravity` after `-a` with that agent's name (for 
 ```
 
 ```text
-papers/ 폴더의 논문을 paper-reading skill로 읽고 근거표와 타당성 질문 3개를 페이지 번호와 함께 정리해줘.
+papers/ 폴더의 논문을 med-paper-reading skill로 읽고 근거표와 타당성 질문 3개를 페이지 번호와 함께 정리해줘.
 ```
 
 ## Structure
 
 ```text
 skills/
-├─ literature-search/
+├─ med-literature-search/
 │  ├─ SKILL.md
 │  ├─ scripts/        search_pubmed.py, search_crossref.py, search_openalex.py, merge_results.py, enrich_oa.py
 │  └─ references/     search-strategy.md, databases.md, report-template.md, example-scrub-typhus.md
-└─ paper-reading/
+└─ med-paper-reading/
    ├─ SKILL.md
    ├─ scripts/        check_oa.py, extract_pdf_text.py
    └─ references/     appraisal-by-design.md, reporting-guidelines.md, reading-report-template.md,

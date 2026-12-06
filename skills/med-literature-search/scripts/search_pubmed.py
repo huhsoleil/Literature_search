@@ -18,7 +18,7 @@ import urllib.parse
 import urllib.request
 
 BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
-TOOL = "literature-search-skill"
+TOOL = "med-literature-search-skill"
 FIELDS = ["pmid", "pmcid", "doi", "title", "first_author", "journal", "year", "pub_types"]
 
 

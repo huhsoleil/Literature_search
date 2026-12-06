@@ -1,5 +1,5 @@
 ---
-name: paper-reading
+name: med-paper-reading
 description: Guides structured reading and critical appraisal of research papers (PDF, text, DOI, or PMID). Identifies the study design, picks the matching reporting guideline (CONSORT, STROBE, PRISMA, STARD, TRIPOD+AI, CARE), extracts PICO and key results into an evidence table, lists methodological weaknesses as questions, and writes a one-page reading report with page-anchored quotes. Use when the user asks to read, summarize, appraise, compare, or explain papers, journal-club preparation, or building an evidence table. 논문을 구조적으로 읽고 비판적으로 평가해 요약 보고서를 만든다.
 license: CC0-1.0
 metadata:
@@ -21,7 +21,7 @@ Helps a reader, often a medical student, understand and appraise papers without 
 
 Before asking for or downloading a full text, determine whether it is legally free to read:
 
-1. If the `literature-search` skill was run, read `is_oa`, `oa_url`, and `pmcid` from `results/<slug>/merged.csv` (run its `enrich_oa.py` first if `is_oa` is blank).
+1. If the `med-literature-search` skill was run, read `is_oa`, `oa_url`, and `pmcid` from `results/<slug>/merged.csv` (run its `enrich_oa.py` first if `is_oa` is blank).
 2. Otherwise run:
 
 ```bash

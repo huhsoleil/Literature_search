@@ -40,7 +40,7 @@ def fetch_json(params: dict, retries: int = 3) -> dict:
     url = BASE + "?" + urllib.parse.urlencode(params)
     for attempt in range(retries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "literature-search-skill/1.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": "med-literature-search-skill/1.0"})
             with urllib.request.urlopen(req, timeout=60) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as err:

@@ -4,10 +4,10 @@ From the seminar "AI-assisted literature search and paper reading" for medical s
 
 ## Starting point
 
-The `literature-search` skill produced `results/scrub-typhus/merged.csv` and an open-access list. Students choose 3 to 5 open-access papers comparing azithromycin and doxycycline, save the PDFs in `papers/`, and run:
+The `med-literature-search` skill produced `results/scrub-typhus/merged.csv` and an open-access list. Students choose 3 to 5 open-access papers comparing azithromycin and doxycycline, save the PDFs in `papers/`, and run:
 
 ```bash
-uv run .agents/skills/paper-reading/scripts/extract_pdf_text.py papers/*.pdf
+uv run .agents/skills/med-paper-reading/scripts/extract_pdf_text.py papers/*.pdf
 ```
 
 On Windows PowerShell, list the files one by one if `papers/*.pdf` is not expanded.
@@ -15,13 +15,13 @@ On Windows PowerShell, list the files one by one if `papers/*.pdf` is not expand
 Check access first (Varghese 2023 and Phimda 2007 have PubMed Central copies; Watt 2000 does not):
 
 ```bash
-python .agents/skills/paper-reading/scripts/check_oa.py 10.1056/NEJMoa2208449 17638700 10.1016/S0140-6736(00)02728-8 --email you@example.com
+python .agents/skills/med-paper-reading/scripts/check_oa.py 10.1056/NEJMoa2208449 17638700 10.1016/S0140-6736(00)02728-8 --email you@example.com
 ```
 
 ## Prompts students use in Antigravity
 
 ```
-Use the paper-reading skill to read papers/<file>.txt.
+Use the med-paper-reading skill to read papers/<file>.txt.
 I am a medical student. Explain the design, the main result with its 95% CI, and three questions about its validity, citing pages.
 ```
 
