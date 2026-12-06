@@ -1,5 +1,7 @@
 # Medical_literature_search_reading
 
+[![skills.sh](https://skills.sh/b/huhsoleil/medical_literature_search_reading)](https://skills.sh/huhsoleil/medical_literature_search_reading)
+
 **Medical literature search and reading with AI agents**
 
 Agent Skills for AI-assisted literature search and paper reading, written for medical students and clinicians. Compatible with Antigravity, Claude Code, Codex, Cursor, Gemini CLI, and other agents that read `SKILL.md`.
