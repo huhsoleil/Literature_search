@@ -26,12 +26,15 @@ Requires Node.js 22.20 or later for the installer (`npx`).
 # Antigravity, current project (.agents/skills/)
 npx skills add huhsoleil/Medical_literature_search_reading -a antigravity
 
+```bash
 # one skill only
 npx skills add huhsoleil/Medical_literature_search_reading --skill paper-reading -a antigravity
 
+```bash
 # all projects (global)
 npx skills add huhsoleil/Medical_literature_search_reading -a antigravity -g
 
+```bash
 # list skills without installing
 npx skills add huhsoleil/Medical_literature_search_reading -l
 ```
