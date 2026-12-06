@@ -24,16 +24,16 @@ Requires Node.js 22.20 or later for the installer (`npx`).
 
 ```bash
 # Antigravity, current project (.agents/skills/)
-npx skills add huhsoleil/Literature_search -a antigravity
+npx skills add huhsoleil/Medical_literature_search_reading -a antigravity
 
 # one skill only
-npx skills add huhsoleil/Literature_search --skill paper-reading -a antigravity
+npx skills add huhsoleil/Medical_literature_search_reading --skill paper-reading -a antigravity
 
 # all projects (global)
-npx skills add huhsoleil/Literature_search -a antigravity -g
+npx skills add huhsoleil/Medical_literature_search_reading -a antigravity -g
 
 # list skills without installing
-npx skills add huhsoleil/Literature_search -l
+npx skills add huhsoleil/Medical_literature_search_reading -l
 ```
 
 Other agents: replace `-a antigravity` with your agent (for example `-a claude-code`, `-a codex`, `-a cursor`), or omit `-a` to choose interactively.
