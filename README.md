@@ -1,4 +1,4 @@
-# Literature_search
+# Agent_AI_Literature_search
 
 Agent Skills for AI-assisted literature search and paper reading, written for medical students and clinicians. Compatible with Antigravity, Claude Code, Codex, Cursor, Gemini CLI, and other agents that read `SKILL.md`.
 
