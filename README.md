@@ -18,6 +18,7 @@ Both skills check whether each paper can be read legally for free before any ful
 - `literature-search`: after merging, `enrich_oa.py` fills `is_oa`, `oa_url`, and `pmcid` for every work, using the NCBI PMC ID Converter and OpenAlex lookups by DOI or PMID. The report lists all relevant open-access works.
 - `paper-reading`: `check_oa.py <DOI|PMID|PMCID ...>` reports PubMed Central availability and open-access status for each paper. Papers that are not open access are read from the abstract or a library copy supplied by the user.
 
+
 ## Install
 
 Requires Node.js 22.20 or later for the installer (`npx`).
@@ -26,22 +27,14 @@ Requires Node.js 22.20 or later for the installer (`npx`).
 # Antigravity, current project (.agents/skills/)
 npx skills add huhsoleil/Medical_literature_search_reading -a antigravity
 
-```bash
 # one skill only
 npx skills add huhsoleil/Medical_literature_search_reading --skill paper-reading -a antigravity
 
-```bash
 # all projects (global)
 npx skills add huhsoleil/Medical_literature_search_reading -a antigravity -g
 
-```bash
 # list skills without installing
 npx skills add huhsoleil/Medical_literature_search_reading -l
-```
-
-Other agents: replace `-a antigravity` with your agent (for example `-a claude-code`, `-a codex`, `-a cursor`), or omit `-a` to choose interactively.
-
-Without Node.js: download this repository as ZIP and copy `skills/literature-search` and `skills/paper-reading` into your project's `.agents/skills/` folder.
 
 ## Requirements for running the skills
 
